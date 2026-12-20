@@ -3,16 +3,56 @@
 #include <linux/init.h>
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
+#include <linux/string.h>
+#include <asm/setup.h>
+
+static char proc_cmdline_buf[COMMAND_LINE_SIZE];
+
+static void cmdline_replace(char *buf, size_t buf_size,
+			    const char *from, const char *to)
+{
+	char *pos;
+	size_t from_len = strlen(from);
+	size_t to_len = strlen(to);
+	size_t tail_len;
+
+	while ((pos = strstr(buf, from)) != NULL) {
+		tail_len = strlen(pos + from_len);
+		if ((size_t)(pos - buf) + to_len + tail_len + 1 > buf_size)
+			break;
+		memmove(pos + to_len, pos + from_len, tail_len + 1);
+		memcpy(pos, to, to_len);
+	}
+}
 
 static int cmdline_proc_show(struct seq_file *m, void *v)
 {
-	seq_puts(m, saved_command_line);
+	seq_puts(m, proc_cmdline_buf);
 	seq_putc(m, '\n');
 	return 0;
 }
 
 static int __init proc_cmdline_init(void)
 {
+	strlcpy(proc_cmdline_buf, saved_command_line, sizeof(proc_cmdline_buf));
+
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"buildvariant=userdebug", "buildvariant=user");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"buildvariant=eng", "buildvariant=user");
+
+	if (!strstr(saved_command_line, "androidboot.mode=recovery")) {
+		cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+				"androidboot.verifiedbootstate=orange",
+				"androidboot.verifiedbootstate=green");
+		cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+				"androidboot.vbmeta.device_state=unlocked",
+				"androidboot.vbmeta.device_state=locked");
+		cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+				"androidboot.flash.locked=0",
+				"androidboot.flash.locked=1");
+	}
+
 	proc_create_single("cmdline", 0, NULL, cmdline_proc_show);
 	return 0;
 }
