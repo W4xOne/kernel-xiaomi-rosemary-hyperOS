@@ -6,10 +6,6 @@
 #include <linux/string.h>
 #include <asm/setup.h>
 
-#ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
-extern int susfs_spoof_cmdline_or_bootconfig(struct seq_file *m);
-#endif
-
 static char proc_cmdline_buf[COMMAND_LINE_SIZE];
 
 static void cmdline_replace(char *buf, size_t buf_size,
@@ -31,12 +27,6 @@ static void cmdline_replace(char *buf, size_t buf_size,
 
 static int cmdline_proc_show(struct seq_file *m, void *v)
 {
-#ifdef CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG
-	if (!susfs_spoof_cmdline_or_bootconfig(m)) {
-		seq_putc(m, '\n');
-		return 0;
-	}
-#endif
 	seq_puts(m, proc_cmdline_buf);
 	seq_putc(m, '\n');
 	return 0;
