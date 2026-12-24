@@ -149,7 +149,19 @@ jobs:
               --enable CONFIG_KSU \
               --enable CONFIG_KSU_MANUAL_HOOK \
               --disable CONFIG_KSU_TRACEPOINT_HOOK \
-              --disable CONFIG_KSU_SUSFS \
+              --enable CONFIG_KSU_SUSFS \
+              --enable CONFIG_KSU_SUSFS_SUS_PATH \
+              --enable CONFIG_KSU_SUSFS_SUS_MOUNT \
+              --enable CONFIG_KSU_SUSFS_AUTO_ADD_SUS_KSU_DEFAULT_MOUNT \
+              --enable CONFIG_KSU_SUSFS_AUTO_ADD_SUS_BIND_MOUNT \
+              --enable CONFIG_KSU_SUSFS_SUS_KSTAT \
+              --enable CONFIG_KSU_SUSFS_TRY_UMOUNT \
+              --enable CONFIG_KSU_SUSFS_AUTO_ADD_TRY_UMOUNT_FOR_BIND_MOUNT \
+              --enable CONFIG_KSU_SUSFS_SPOOF_UNAME \
+              --enable CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG \
+              --enable CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+              --enable CONFIG_KSU_SUSFS_OPEN_REDIRECT \
+              --enable CONFIG_KSU_SUSFS_SUS_MAP \
               --disable CONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK \
               --disable CONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK \
               --disable CONFIG_KSU_MANUAL_HOOK_AUTO_INPUT_HOOK \
@@ -159,11 +171,13 @@ jobs:
               --enable CONFIG_KSU \
               --enable CONFIG_KSU_MANUAL_HOOK \
               --enable CONFIG_KSU_NEXT_LEGACY_HOOK \
+              --disable CONFIG_KSU_SUSFS \
               --disable CONFIG_KSU_KPROBES_HOOK \
               --disable CONFIG_KSU_SYSCALL_TABLE_HOOK
           else
             ./scripts/config --file out/.config \
               --disable CONFIG_KSU \
+              --disable CONFIG_KSU_SUSFS \
               --disable CONFIG_KSU_MANUAL_HOOK \
               --disable CONFIG_KSU_NEXT_LEGACY_HOOK
           fi
