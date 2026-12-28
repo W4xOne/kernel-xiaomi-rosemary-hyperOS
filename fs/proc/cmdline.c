@@ -40,6 +40,30 @@ static int __init proc_cmdline_init(void)
 			"buildvariant=userdebug", "buildvariant=user");
 	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
 			"buildvariant=eng", "buildvariant=user");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.verifiedbootstate=orange",
+			"androidboot.verifiedbootstate=green");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.verifiedbootstate=yellow",
+			"androidboot.verifiedbootstate=green");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.verifiedbootstate=red",
+			"androidboot.verifiedbootstate=green");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.vbmeta.device_state=unlocked",
+			"androidboot.vbmeta.device_state=locked");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.flash.locked=0",
+			"androidboot.flash.locked=1");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.veritymode=disabled",
+			"androidboot.veritymode=enforcing");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.veritymode=logging",
+			"androidboot.veritymode=enforcing");
+	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+			"androidboot.warranty_bit=1",
+			"androidboot.warranty_bit=0");
 
 	proc_create_single("cmdline", 0, NULL, cmdline_proc_show);
 	return 0;
