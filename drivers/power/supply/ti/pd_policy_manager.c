@@ -932,13 +932,13 @@ static void usbpd_pm_update_sw_status(struct usbpd_pm *pdpm)
 
 static void usbpd_pm_evaluate_src_caps(struct usbpd_pm *pdpm)
 {
-	struct pps_cap_bq cap;
+	struct pps_cap_bq cap = {0};
 	int ret = 0, i = 0, retry_cnt = 0;
 	union power_supply_propval pval = {0, };
 
 	pr_debug("%s enter.\n", __func__);
 
-	for (retry_cnt = 0; retry_cnt < 5; retry_cnt++) {
+	for (retry_cnt = 0; retry_cnt < 15; retry_cnt++) {
 		ret = adapter_get_cap_bq(&cap);
 		if (ret == ADAPTER_RET_VERIFYING) {
 			pr_info("adapter is verifying, retry:%d\n", retry_cnt);
@@ -948,7 +948,7 @@ static void usbpd_pm_evaluate_src_caps(struct usbpd_pm *pdpm)
 			break;
 		}
 	}
-	if (retry_cnt >= 5)
+	if (retry_cnt >= 15)
 		pr_info("adapter_get_cap_bq failed, ret:%d\n", ret);
 
 	pdpm->apdo_max_volt = pm_config.min_adapter_volt_required;
@@ -1138,7 +1138,7 @@ static int usbpd_pm_fc2_charge_algo(struct usbpd_pm *pdpm)
 			|| pdpm->is_temp_out_fc2_range) {
 		pr_info("thermal level too high or batt temp is out of fc2 range\n");
 		if (ch1_dev && thermal_level >= MAX_THERMAL_LEVEL)
-			charger_dev_set_charging_current(ch1_dev, 800000);
+			charger_dev_set_charging_current(ch1_dev, 1000000);
 		return PM_ALGO_RET_CHG_DISABLED;
 	} else if (pdpm->cp.bat_ocp_fault || pdpm->cp.bus_ocp_fault
 			|| pdpm->cp.bat_ovp_fault || pdpm->cp.bus_ovp_fault) {
@@ -1279,6 +1279,8 @@ static int usbpd_pm_sm(struct usbpd_pm *pdpm)
 		recover = false;
 
 		// Add for Xiaomi lite charge adapter
+		if (!pdpm->pps_supported)
+			usbpd_pm_evaluate_src_caps(pdpm);
 		usbpd_get_pps_status_max(pdpm);
 		// End add
 		pd_get_batt_current_thermal_level(pdpm, &thermal_level);
