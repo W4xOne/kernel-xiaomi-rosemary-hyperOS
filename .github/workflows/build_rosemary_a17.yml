@@ -100,11 +100,15 @@ jobs:
 
           if [ "$VARIANT" = "ReSukiSU" ]; then
             echo "Setting up BakaSU (ReSukiSU) latest main..."
-            curl -LSs "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" | bash -s main
+            curl -fLSs --retry 3 --retry-delay 3 "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" -o /tmp/ksu_setup.sh
+            bash /tmp/ksu_setup.sh main
+            rm -f /tmp/ksu_setup.sh
             test -e drivers/kernelsu/Kconfig
           elif [ "$VARIANT" = "KernelSU-Next" ]; then
             echo "Setting up KernelSU-Next latest legacy (4.19 compatible)..."
-            curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/legacy/kernel/setup.sh" | bash -s legacy
+            curl -fLSs --retry 3 --retry-delay 3 "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/legacy/kernel/setup.sh" -o /tmp/ksu_setup.sh
+            bash /tmp/ksu_setup.sh legacy
+            rm -f /tmp/ksu_setup.sh
             test -e drivers/kernelsu/Kconfig
           else
             echo "Building Vanilla edition; disabling KernelSU config entries"
