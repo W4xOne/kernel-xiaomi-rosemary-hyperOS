@@ -4,9 +4,11 @@
 #include <linux/proc_fs.h>
 #include <linux/seq_file.h>
 #include <linux/string.h>
+#include <linux/cred.h>
 #include <asm/setup.h>
 
 static char proc_cmdline_buf[COMMAND_LINE_SIZE];
+static char proc_cmdline_app_buf[COMMAND_LINE_SIZE];
 
 static void cmdline_replace(char *buf, size_t buf_size,
 			    const char *from, const char *to)
@@ -27,7 +29,10 @@ static void cmdline_replace(char *buf, size_t buf_size,
 
 static int cmdline_proc_show(struct seq_file *m, void *v)
 {
-	seq_puts(m, proc_cmdline_buf);
+	if (current_uid().val >= 10000)
+		seq_puts(m, proc_cmdline_app_buf);
+	else
+		seq_puts(m, proc_cmdline_buf);
 	seq_putc(m, '\n');
 	return 0;
 }
@@ -40,28 +45,31 @@ static int __init proc_cmdline_init(void)
 			"buildvariant=userdebug", "buildvariant=user");
 	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
 			"buildvariant=eng", "buildvariant=user");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+
+	strlcpy(proc_cmdline_app_buf, proc_cmdline_buf,
+		sizeof(proc_cmdline_app_buf));
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.verifiedbootstate=orange",
 			"androidboot.verifiedbootstate=green");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.verifiedbootstate=yellow",
 			"androidboot.verifiedbootstate=green");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.verifiedbootstate=red",
 			"androidboot.verifiedbootstate=green");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.vbmeta.device_state=unlocked",
 			"androidboot.vbmeta.device_state=locked");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.flash.locked=0",
 			"androidboot.flash.locked=1");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.veritymode=disabled",
 			"androidboot.veritymode=enforcing");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.veritymode=logging",
 			"androidboot.veritymode=enforcing");
-	cmdline_replace(proc_cmdline_buf, sizeof(proc_cmdline_buf),
+	cmdline_replace(proc_cmdline_app_buf, sizeof(proc_cmdline_app_buf),
 			"androidboot.warranty_bit=1",
 			"androidboot.warranty_bit=0");
 
