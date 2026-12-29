@@ -1291,6 +1291,10 @@ static int usbpd_pm_sm(struct usbpd_pm *pdpm)
 		usbpd_set_new_fcc_voter(pdpm);
 
 		effective_fcc_val = usbpd_get_effective_fcc_val(pdpm);
+		if (effective_fcc_val < START_DRIECT_CHARGE_FCC_MIN_THR) {
+			charger_manager_set_current_limit((pdpm->bat_curr_max * 1000), BQ_FCC);
+			effective_fcc_val = usbpd_get_effective_fcc_val(pdpm);
+		}
 
 		if (effective_fcc_val > 0)
 			curr_fcc_lmt = min(pm_config.bat_curr_lp_lmt, effective_fcc_val);

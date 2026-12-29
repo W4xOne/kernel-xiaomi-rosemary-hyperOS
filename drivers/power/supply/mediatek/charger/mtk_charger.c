@@ -1317,7 +1317,9 @@ int charger_manager_set_current_limit(int data, int type)
 	pinfo->effective_fcc = effective_fcc;
 	val.intval = pinfo->effective_fcc;
 
-	pr_info("effective_fcc = %d\n", val.intval);
+	pr_info("effective_fcc = %d (step=%d jeita=%d therm=%d bq=%d verify=%d)\n",
+		val.intval, fcc[STEPCHG_FCC], fcc[JEITA_FCC],
+		fcc[THERMAL_FCC], fcc[BQ_FCC], fcc[BAT_VERIFY_FCC]);
 
 	power_supply_set_property(pinfo->battery_psy,
 			POWER_SUPPLY_PROP_FAST_CHARGE_CURRENT, &val);
