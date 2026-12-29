@@ -4469,6 +4469,8 @@ static int mtk_charger_parse_dt(struct charger_manager *info,
 		chr_err("use default BAT_UNVERIFY_FCC_UA:%d\n", BAT_UNVERIFY_FCC_UA);
 		info->data.batt_unverify_fcc_ua = BAT_UNVERIFY_FCC_UA;
 	}
+	if (info->data.batt_unverify_fcc_ua < BAT_UNVERIFY_FCC_UA)
+		info->data.batt_unverify_fcc_ua = BAT_UNVERIFY_FCC_UA;
 
 	/* soc decimal */
 	info->disable_soc_decimal = of_property_read_bool(np, "disable_soc_decimal");
