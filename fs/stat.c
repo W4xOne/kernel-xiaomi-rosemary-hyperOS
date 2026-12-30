@@ -23,6 +23,7 @@
 
 #include <linux/uaccess.h>
 #include <asm/unistd.h>
+#include "internal.h"
 
 #ifdef CONFIG_KSU_SUSFS
 extern struct static_key_true ksu_is_init_rc_hook_enabled;

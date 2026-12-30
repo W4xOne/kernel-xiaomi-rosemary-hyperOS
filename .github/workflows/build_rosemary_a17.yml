@@ -104,7 +104,23 @@ jobs:
             bash /tmp/ksu_setup.sh main
             rm -f /tmp/ksu_setup.sh
             test -e drivers/kernelsu/Kconfig
-            python3 -c 'import re,pathlib; [p.write_text(re.sub(r"#ifdef CONFIG_KSU_MANUAL_HOOK\n(?:(?!#ifdef|#endif).*\n)*?#endif\n","",re.sub(r"#(?:ifdef CONFIG_KSU_MANUAL_HOOK|if defined\(CONFIG_KSU_MANUAL_HOOK\)).*?#elif defined\(CONFIG_KSU_SUSFS\)","#ifdef CONFIG_KSU_SUSFS",p.read_text(),flags=re.S))) for p in map(pathlib.Path,["kernel/sys.c","kernel/reboot.c","drivers/input/input.c","fs/exec.c","fs/open.c","fs/read_write.c","fs/stat.c"])]'
+            python3 -c 'import re,pathlib,textwrap; exec(textwrap.dedent("""
+            def strip_manual(s):
+                s = re.sub(r"#(?:ifdef CONFIG_KSU_MANUAL_HOOK|if defined\\(CONFIG_KSU_MANUAL_HOOK\\)).*?#elif defined\\(CONFIG_KSU_SUSFS\\)", "#ifdef CONFIG_KSU_SUSFS", s, flags=re.S)
+                out, skip = [], 0
+                for line in s.splitlines(True):
+                    st = line.strip()
+                    if skip == 0 and st == "#ifdef CONFIG_KSU_MANUAL_HOOK":
+                        skip = 1; continue
+                    if skip > 0:
+                        if st.startswith("#if"): skip += 1
+                        elif st.startswith("#endif"): skip -= 1
+                        continue
+                    out.append(line)
+                return "".join(out)
+            for f in ["kernel/sys.c","kernel/reboot.c","drivers/input/input.c","fs/exec.c","fs/open.c","fs/read_write.c","fs/stat.c"]:
+                p = pathlib.Path(f); p.write_text(strip_manual(p.read_text()))
+            """))'
           elif [ "$VARIANT" = "KernelSU-Next" ]; then
             echo "Setting up KernelSU-Next latest legacy (4.19 compatible)..."
             curl -fLSs --retry 3 --retry-delay 3 "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/legacy/kernel/setup.sh" -o /tmp/ksu_setup.sh
