@@ -295,6 +295,41 @@ static int mtkfb1_blank(int blank_mode, struct fb_info *info)
 }
 #endif
 
+struct mtkfb_tag_bootmode {
+	u32 size;
+	u32 tag;
+	u32 bootmode;
+	u32 boottype;
+};
+
+static bool mtkfb_is_kpoc_boot(void)
+{
+	static int cached = -1;
+	struct device_node *node;
+	const struct mtkfb_tag_bootmode *tags;
+
+	if (cached >= 0)
+		return cached == 1;
+
+	node = of_find_node_by_path("/chosen");
+	if (!node)
+		node = of_find_node_by_path("/chosen@0");
+
+	if (node) {
+		tags = of_get_property(node, "atag,boot", NULL);
+		of_node_put(node);
+		if (tags &&
+		    (tags->bootmode == KERNEL_POWER_OFF_CHARGING_BOOT ||
+		     tags->bootmode == LOW_POWER_OFF_CHARGING_BOOT)) {
+			cached = 1;
+			return true;
+		}
+	}
+
+	cached = 0;
+	return false;
+}
+
 static int mtkfb_blank(int blank_mode, struct fb_info *info)
 {
 	enum mtkfb_power_mode prev_pm = primary_display_get_power_mode();
@@ -320,8 +355,7 @@ static int mtkfb_blank(int blank_mode, struct fb_info *info)
 
 		primary_display_set_power_mode(FB_RESUME);
 		mtkfb_late_resume();
-		if (get_boot_mode() == KERNEL_POWER_OFF_CHARGING_BOOT ||
-		    get_boot_mode() == LOW_POWER_OFF_CHARGING_BOOT)
+		if (mtkfb_is_kpoc_boot())
 			mtkfb_set_backlight_level(600, 0);
 
 		debug_print_power_mode_check(prev_pm, FB_RESUME);
@@ -337,8 +371,7 @@ static int mtkfb_blank(int blank_mode, struct fb_info *info)
 			break;
 		}
 		if (prev_pm != FB_SUSPEND) {
-			if (get_boot_mode() == KERNEL_POWER_OFF_CHARGING_BOOT ||
-			    get_boot_mode() == LOW_POWER_OFF_CHARGING_BOOT)
+			if (mtkfb_is_kpoc_boot())
 				mtkfb_set_backlight_level(0, 0);
 			primary_display_set_power_mode(FB_SUSPEND);
 			mtkfb_early_suspend();
