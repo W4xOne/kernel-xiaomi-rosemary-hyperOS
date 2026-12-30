@@ -16,9 +16,6 @@
 #ifdef CONFIG_KSU_SUSFS
 #include <linux/susfs_def.h>
 #endif
-#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
-#include "../mount.h"
-#endif
 
 #include "inotify/inotify.h"
 #include "fsnotify.h"
