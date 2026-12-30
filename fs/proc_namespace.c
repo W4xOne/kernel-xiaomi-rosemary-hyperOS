@@ -14,6 +14,11 @@
 #include <linux/sched/task.h>
 #include <linux/cred.h>
 #include <linux/string.h>
+#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+#include <linux/susfs_def.h>
+extern struct static_key_false susfs_is_hide_sus_mnts_for_non_su_procs_enabled;
+extern bool susfs_is_current_ksu_domain(void);
+#endif
 
 #include "proc/internal.h" /* only for get_proc_task() in ->open() */
 
@@ -121,6 +126,12 @@ static int show_vfsmnt(struct seq_file *m, struct vfsmount *mnt)
 
 	if (is_hidden_ksu_mount(r))
 		return SEQ_SKIP;
+#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+	if (static_branch_unlikely(&susfs_is_hide_sus_mnts_for_non_su_procs_enabled) &&
+	    r->mnt_id >= DEFAULT_KSU_MNT_ID &&
+	    !susfs_is_current_ksu_domain())
+		return SEQ_SKIP;
+#endif
 	if (sb->s_op->show_devname) {
 		err = sb->s_op->show_devname(m, mnt_path.dentry);
 		if (err)
@@ -159,6 +170,12 @@ static int show_mountinfo(struct seq_file *m, struct vfsmount *mnt)
 
 	if (is_hidden_ksu_mount(r))
 		return SEQ_SKIP;
+#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+	if (static_branch_unlikely(&susfs_is_hide_sus_mnts_for_non_su_procs_enabled) &&
+	    r->mnt_id >= DEFAULT_KSU_MNT_ID &&
+	    !susfs_is_current_ksu_domain())
+		return SEQ_SKIP;
+#endif
 	seq_printf(m, "%i %i %u:%u ", r->mnt_id, r->mnt_parent->mnt_id,
 		   MAJOR(sb->s_dev), MINOR(sb->s_dev));
 	if (sb->s_op->show_path) {
@@ -226,6 +243,12 @@ static int show_vfsstat(struct seq_file *m, struct vfsmount *mnt)
 	/* device */
 	if (is_hidden_ksu_mount(r))
 		return SEQ_SKIP;
+#ifdef CONFIG_KSU_SUSFS_SUS_MOUNT
+	if (static_branch_unlikely(&susfs_is_hide_sus_mnts_for_non_su_procs_enabled) &&
+	    r->mnt_id >= DEFAULT_KSU_MNT_ID &&
+	    !susfs_is_current_ksu_domain())
+		return SEQ_SKIP;
+#endif
 	if (sb->s_op->show_devname) {
 		seq_puts(m, "device ");
 		err = sb->s_op->show_devname(m, mnt_path.dentry);

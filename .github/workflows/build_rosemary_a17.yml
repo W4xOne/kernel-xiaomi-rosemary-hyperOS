@@ -99,11 +99,26 @@ jobs:
           DEFCONFIG="arch/arm64/configs/${{ inputs.defconfig }}"
 
           if [ "$VARIANT" = "ReSukiSU" ]; then
-            echo "Setting up BakaSU (ReSukiSU) latest main..."
+            echo "Setting up BakaSU (ReSukiSU) latest main with SUSFS..."
             curl -fLSs --retry 3 --retry-delay 3 "https://raw.githubusercontent.com/Baka-SU/BakaSU/main/kernel/setup.sh" -o /tmp/ksu_setup.sh
             bash /tmp/ksu_setup.sh main
             rm -f /tmp/ksu_setup.sh
             test -e drivers/kernelsu/Kconfig
+            python3 - << 'PYEOF'
+import re, pathlib
+files = [
+    "kernel/sys.c", "kernel/reboot.c", "drivers/input/input.c",
+    "fs/exec.c", "fs/open.c", "fs/read_write.c", "fs/stat.c"
+]
+for f in files:
+    p = pathlib.Path(f)
+    s = p.read_text()
+    # Replace #if[def] CONFIG_KSU_MANUAL_HOOK ... #elif defined(CONFIG_KSU_SUSFS) -> #ifdef CONFIG_KSU_SUSFS
+    s = re.sub(r'#(?:ifdef CONFIG_KSU_MANUAL_HOOK|if defined\(CONFIG_KSU_MANUAL_HOOK\)).*?#elif defined\(CONFIG_KSU_SUSFS\)', '#ifdef CONFIG_KSU_SUSFS', s, flags=re.S)
+    # Remove any standalone #ifdef CONFIG_KSU_MANUAL_HOOK ... #endif blocks in those 7 files
+    s = re.sub(r'#ifdef CONFIG_KSU_MANUAL_HOOK\n(?:(?!#ifdef|#endif).*\n)*?#endif\n', '', s)
+    p.write_text(s)
+PYEOF
           elif [ "$VARIANT" = "KernelSU-Next" ]; then
             echo "Setting up KernelSU-Next latest legacy (4.19 compatible)..."
             curl -fLSs --retry 3 --retry-delay 3 "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/legacy/kernel/setup.sh" -o /tmp/ksu_setup.sh
@@ -151,12 +166,19 @@ jobs:
           if [ "$VARIANT" = "ReSukiSU" ]; then
             ./scripts/config --file out/.config \
               --enable CONFIG_KSU \
-              --enable CONFIG_KSU_MANUAL_HOOK \
+              --enable CONFIG_KSU_SUSFS \
+              --enable CONFIG_KSU_SUSFS_SUS_PATH \
+              --enable CONFIG_KSU_SUSFS_SUS_MOUNT \
+              --enable CONFIG_KSU_SUSFS_SUS_KSTAT \
+              --enable CONFIG_KSU_SUSFS_SPOOF_UNAME \
+              --enable CONFIG_KSU_SUSFS_ENABLE_LOG \
+              --enable CONFIG_KSU_SUSFS_SPOOF_CMDLINE_OR_BOOTCONFIG \
+              --enable CONFIG_KSU_SUSFS_SUS_MAP \
+              --enable CONFIG_KSU_SUSFS_PRIORITY_UID_FILTER \
+              --disable CONFIG_KSU_SUSFS_OPEN_REDIRECT \
+              --disable CONFIG_KSU_SUSFS_HIDE_KSU_SUSFS_SYMBOLS \
+              --disable CONFIG_KSU_MANUAL_HOOK \
               --disable CONFIG_KSU_TRACEPOINT_HOOK \
-              --disable CONFIG_KSU_SUSFS \
-              --disable CONFIG_KSU_MANUAL_HOOK_AUTO_SETUID_HOOK \
-              --disable CONFIG_KSU_MANUAL_HOOK_AUTO_INITRC_HOOK \
-              --disable CONFIG_KSU_MANUAL_HOOK_AUTO_INPUT_HOOK \
               --disable CONFIG_KSU_NEXT_LEGACY_HOOK
           elif [ "$VARIANT" = "KernelSU-Next" ]; then
             ./scripts/config --file out/.config \
