@@ -320,6 +320,9 @@ static int mtkfb_blank(int blank_mode, struct fb_info *info)
 
 		primary_display_set_power_mode(FB_RESUME);
 		mtkfb_late_resume();
+		if (get_boot_mode() == KERNEL_POWER_OFF_CHARGING_BOOT ||
+		    get_boot_mode() == LOW_POWER_OFF_CHARGING_BOOT)
+			mtkfb_set_backlight_level(600, 0);
 
 		debug_print_power_mode_check(prev_pm, FB_RESUME);
 		break;
@@ -334,6 +337,9 @@ static int mtkfb_blank(int blank_mode, struct fb_info *info)
 			break;
 		}
 		if (prev_pm != FB_SUSPEND) {
+			if (get_boot_mode() == KERNEL_POWER_OFF_CHARGING_BOOT ||
+			    get_boot_mode() == LOW_POWER_OFF_CHARGING_BOOT)
+				mtkfb_set_backlight_level(0, 0);
 			primary_display_set_power_mode(FB_SUSPEND);
 			mtkfb_early_suspend();
 		}
