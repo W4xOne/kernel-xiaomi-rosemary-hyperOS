@@ -73,12 +73,12 @@ enum pm_state {
 /* defined for non_verified pps charger maxium fcc */
 #define NON_VERIFIED_PPS_FCC_MAX		4800// J7A: 4100
 /* defined min fcc threshold for start bq direct charging */
-#define START_DRIECT_CHARGE_FCC_MIN_THR		2000
+#define START_DRIECT_CHARGE_FCC_MIN_THR		1400
 #define MAX_THERMAL_LEVEL			15
 /* jeita related */
-#define JEITA_WARM_DISABLE_CP_THR			450
+#define JEITA_WARM_DISABLE_CP_THR			480
 #define JEITA_COOL_DISABLE_CP_THR			100
-#define JEITA_BYPASS_WARM_DISABLE_CP_THR		450
+#define JEITA_BYPASS_WARM_DISABLE_CP_THR		480
 #define JEITA_BYPASS_COOL_DISABLE_CP_THR		100
 
 #define PDO_MAX_NUM			7
