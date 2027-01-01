@@ -121,6 +121,11 @@ jobs:
             for f in ["kernel/sys.c","kernel/reboot.c","drivers/input/input.c","fs/exec.c","fs/open.c","fs/read_write.c","fs/stat.c"]:
                 p = pathlib.Path(f); p.write_text(strip_manual(p.read_text()))
             """))'
+            echo "Setting up NoMount (built-in VFS redirection) for ReSukiSU..."
+            curl -fLSs --retry 3 --retry-delay 3 "https://raw.githubusercontent.com/maxsteeel/nomount/master/kernel/setup.sh" -o /tmp/nomount_setup.sh
+            sh /tmp/nomount_setup.sh
+            rm -f /tmp/nomount_setup.sh
+            test -e fs/nomount/Kconfig
           elif [ "$VARIANT" = "KernelSU-Next" ]; then
             echo "Setting up KernelSU-Next latest legacy (4.19 compatible)..."
             curl -fLSs --retry 3 --retry-delay 3 "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/legacy/kernel/setup.sh" -o /tmp/ksu_setup.sh
@@ -167,6 +172,8 @@ jobs:
 
           if [ "$VARIANT" = "ReSukiSU" ]; then
             ./scripts/config --file out/.config \
+              --enable CONFIG_KEYS \
+              --enable CONFIG_NOMOUNT \
               --enable CONFIG_KSU \
               --enable CONFIG_KSU_SUSFS \
               --enable CONFIG_KSU_SUSFS_SUS_PATH \
@@ -200,6 +207,11 @@ jobs:
             CC=clang LLVM=1 LLVM_IAS=1 \
             CROSS_COMPILE=aarch64-linux-gnu- \
             olddefconfig
+
+          if [ "$VARIANT" = "ReSukiSU" ]; then
+            grep -E "^CONFIG_(KSU|KSU_SUSFS|NOMOUNT|KEYS)=" out/.config || true
+            grep -q "^CONFIG_NOMOUNT=y" out/.config
+          fi
 
           if [ "$VARIANT" != "Vanilla" ]; then
             make -j"$(nproc)" O=out ARCH=arm64 \
