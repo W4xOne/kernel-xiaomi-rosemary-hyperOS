@@ -915,7 +915,8 @@ static void task_rotate_work_func(struct work_struct *work)
 
 	if (ret == 0) {
 		update_eas_uclamp_min(EAS_UCLAMP_KIR_BIG_TASK, CGROUP_TA,
-				scale_to_percent(SCHED_CAPACITY_SCALE));
+				min_t(unsigned int, 60U,
+				      scale_to_percent(SCHED_CAPACITY_SCALE)));
 		set_uclamp = true;
 		trace_sched_big_task_rotation(wr->src_cpu, wr->dst_cpu,
 						wr->src_task->pid,
