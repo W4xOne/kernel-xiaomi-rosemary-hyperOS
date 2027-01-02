@@ -2073,6 +2073,13 @@ static int decide_ttj(void)
 			/*if userspace cATM+ not ready*/
 			if (TARGET_TJ == 0)
 				TARGET_TJ = CLATM_INIT_CFG_0_TARGET_TJ;
+#if defined(CONFIG_MACH_MT6785)
+			TARGET_TJ = MIN(TARGET_TJ,
+				MIN(MAX_TARGET_TJ,
+					MAX(STEADY_TARGET_TJ,
+						(COEF_AE - COEF_BE *
+						 (curr_tpcb / 1000)))));
+#endif
 			/* --- cATM+ --- */
 		} else /*ctm_on = 0*/
 			TARGET_TJ = ret;
