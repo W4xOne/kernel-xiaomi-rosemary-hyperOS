@@ -71,7 +71,7 @@ enum pm_state {
 #define BQ_TAPER_FCC_VOTER	"BQ_TAPER_FCC_VOTER"
 
 /* defined for non_verified pps charger maxium fcc */
-#define NON_VERIFIED_PPS_FCC_MAX		4800// J7A: 4100
+#define NON_VERIFIED_PPS_FCC_MAX		5600// J7A: 4100
 /* defined min fcc threshold for start bq direct charging */
 #define START_DRIECT_CHARGE_FCC_MIN_THR		1400
 #define MAX_THERMAL_LEVEL			15
