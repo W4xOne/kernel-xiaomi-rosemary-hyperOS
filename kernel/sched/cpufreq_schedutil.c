@@ -1046,11 +1046,11 @@ static int sugov_init(struct cpufreq_policy *policy)
 	}
 
 	if (arch_scale_cpu_capacity(NULL, policy->cpu) < SCHED_CAPACITY_SCALE) {
-		tunables->up_rate_limit_us = 1000;
-		tunables->down_rate_limit_us = 12000;
+		tunables->up_rate_limit_us = 500;
+		tunables->down_rate_limit_us = 14000;
 	} else {
-		tunables->up_rate_limit_us = 2000;
-		tunables->down_rate_limit_us = 4000;
+		tunables->up_rate_limit_us = 500;
+		tunables->down_rate_limit_us = 10000;
 	}
 
 	policy->governor_data = sg_policy;
