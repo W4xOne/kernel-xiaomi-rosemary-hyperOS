@@ -74,9 +74,9 @@ static unsigned int FY_6785Tbl[NR_FREQ * NR_MT_CPU_DVFS][ARRAY_COL_SIZE] = {
 static unsigned int FY_6785TTbl[NR_FREQ * NR_MT_CPU_DVFS][ARRAY_COL_SIZE] = {
 	/* Freq, Vproc, post_div, clk_div */
 	/* LL */
+	{ 2100, 108, 1, 1 },
 	{ 2000, 101, 1, 1 },
-	{ 1933, 97, 1, 1 },
-	{ 1866, 93, 1, 1 },
+	{ 1900, 95, 1, 1 },
 	{ 1800, 88, 1, 1 },
 	{ 1733, 84, 1, 1 },
 	{ 1666, 80, 2, 1 },

@@ -205,7 +205,7 @@ unsigned int ptp_data[3] = {0, 0, 0};
 unsigned int gpu_vb_volt;
 unsigned int gpu_vb_turn_pt;
 unsigned int gpu_opp0_t_volt[4] = {
-	87500, 87500, 83750, 80000
+	91250, 91250, 87500, 83750
 };
 
 

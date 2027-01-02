@@ -9,18 +9,18 @@
 /**************************************************
  * GPU DVFS OPP Table Setting
  **************************************************/
-#define SEG_GPU_DVFS_FREQ0		(900000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ1		(897000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ2		(892000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ3		(888000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ4		(884000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ5		(880000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ6		(875000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ7		(871000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ8		(867000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ9		(862000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ10		(858000)	/* KHz */
-#define SEG_GPU_DVFS_FREQ11		(854000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ0		(950000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ1		(942000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ2		(933000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ3		(925000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ4		(917000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ5		(908000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ6		(900000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ7		(892000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ8		(883000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ9		(875000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ10		(867000)	/* KHz */
+#define SEG_GPU_DVFS_FREQ11		(858000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ12		(850000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ13		(835000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ14		(821000)	/* KHz */
@@ -53,21 +53,21 @@
 #define SEG_GPU_DVFS_FREQ41		(295000)	/* KHz */
 #define SEG_GPU_DVFS_FREQ42		(270000)	/* KHz */
 
-#define SEG_GPU_DVFS_VOLT0		(87500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT1		(86875)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT2		(86250)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT3		(85625)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT4		(85000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT5		(84375)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT6		(83750)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT7		(83125)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT8		(82500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT9		(81875)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT10		(81250)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT11		(80625)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT12		(80000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT13		(79375)		/* mV x 100 */
-#define SEG_GPU_DVFS_VOLT14		(78750)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT0		(91250)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT1		(90625)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT2		(90000)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT3		(89375)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT4		(88750)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT5		(88125)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT6		(87500)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT7		(86875)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT8		(85625)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT9		(85000)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT10		(83750)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT11		(83125)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT12		(81875)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT13		(80625)		/* mV x 100 */
+#define SEG_GPU_DVFS_VOLT14		(79375)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT15		(78125)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT16		(77500)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT17		(76875)		/* mV x 100 */
@@ -97,21 +97,21 @@
 #define SEG_GPU_DVFS_VOLT41		(61875)		/* mV x 100 */
 #define SEG_GPU_DVFS_VOLT42		(61250)		/* mV x 100 */
 
-#define SEG_GPU_DVFS_VSRAM0		(97500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM1		(96875)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM2		(96250)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM3		(95625)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM4		(95000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM5		(94375)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM6		(93750)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM7		(93125)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM8		(92500)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM9		(91875)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM10	(91250)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM11	(90625)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM12	(90000)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM13	(89375)		/* mV x 100 */
-#define SEG_GPU_DVFS_VSRAM14	(88750)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM0		(101250)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM1		(100625)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM2		(100000)	/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM3		(99375)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM4		(98750)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM5		(98125)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM6		(97500)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM7		(96875)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM8		(95625)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM9		(95000)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM10	(93750)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM11	(93125)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM12	(91875)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM13	(90625)		/* mV x 100 */
+#define SEG_GPU_DVFS_VSRAM14	(89375)		/* mV x 100 */
 #define SEG_GPU_DVFS_VSRAM15	(88125)		/* mV x 100 */
 #define SEG_GPU_DVFS_VSRAM16	(87500)		/* mV x 100 */
 #define SEG_GPU_DVFS_VSRAM17	(86875)		/* mV x 100 */
@@ -134,9 +134,9 @@
 #define VGPU_OPP_MIN_VOLT		(SEG_GPU_DVFS_VOLT42)
 #define VSRAM_GPU_OPP_MAX_VOLT	(SEG_GPU_DVFS_VSRAM0)
 #define VSRAM_GPU_OPP_MIN_VOLT	(SEG_GPU_DVFS_VSRAM20)
-#define VGPU_MAX_VOLT			(95000)	/* mV x 100 */
+#define VGPU_MAX_VOLT			(97500)	/* mV x 100 */
 #define VGPU_MIN_VOLT			(57500)	/* mV x 100 */
-#define VSRAM_GPU_MAX_VOLT		(105000)/* mV x 100 */
+#define VSRAM_GPU_MAX_VOLT		(107500)/* mV x 100 */
 #define VSRAM_GPU_MIN_VOLT		(85000)	/* mV x 100 */
 #define PMIC_STEP				(625)	/* mV x 100 */
 #define BUCK_DIFF_MAX			(35000)	/* mV x 100 */
@@ -172,9 +172,9 @@
 /**************************************************
  * Reference Power Setting
  **************************************************/
-#define GPU_ACT_REF_POWER			(1285)		/* mW  */
-#define GPU_ACT_REF_FREQ			(900000)	/* KHz */
-#define GPU_ACT_REF_VOLT			(90000)		/* mV x 100 */
+#define GPU_ACT_REF_POWER			(1420)		/* mW  */
+#define GPU_ACT_REF_FREQ			(950000)	/* KHz */
+#define GPU_ACT_REF_VOLT			(91250)		/* mV x 100 */
 #define GPU_DVFS_PTPOD_DISABLE_VOLT	(80000)		/* mV x 100 */
 #define GPU_DVFS_PTPOD_DISABLE_VSRAM_VOLT (90000)
 
