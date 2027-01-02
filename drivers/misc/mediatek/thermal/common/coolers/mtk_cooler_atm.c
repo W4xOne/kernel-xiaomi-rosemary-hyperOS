@@ -3069,46 +3069,16 @@ static ssize_t atm_sspm_write
 	desc[len] = '\0';
 
 	if (kstrtoint(desc, 10, &t_enabled) == 0) {
-		tscpu_printk("%s en %d\n", __func__, t_enabled);
+		tscpu_printk("%s en %d (forced AP cATM+ for TPCB awareness)\n",
+			     __func__, t_enabled);
 
-		if (t_enabled == 0) {
-			atm_enable_atm_in_sspm(0);
-			atm_sspm_enabled = 0;
-		} else if (t_enabled == 1) {
-			int ret = 0;
-			int cur_min_gpu_pwr =
-				(int)mt_gpufreq_get_min_power() + 1;
-			int cur_max_gpu_pwr =
-				(int)mt_gpufreq_get_max_power() + 1;
-
-			/* Fix the problem that mMc mMg not updated
-			 * when trip point is not reached.
-			 */
-			MINIMUM_CPU_POWER = MINIMUM_CPU_POWERS[0];
-			MAXIMUM_CPU_POWER = MAXIMUM_CPU_POWERS[0];
-			MINIMUM_GPU_POWER = MINIMUM_GPU_POWERS[0];
-			if (!is_max_gpu_power_specified[0])
-				MAXIMUM_GPU_POWERS[0] = cur_max_gpu_pwr;
-			else if (MAXIMUM_GPU_POWERS[0] < cur_min_gpu_pwr)
-				MAXIMUM_GPU_POWERS[0] = cur_min_gpu_pwr;
-			MAXIMUM_GPU_POWER = MAXIMUM_GPU_POWERS[0];
-
-			ret = atm_update_atm_param_to_sspm();
-			if (ret == -2) {
-				tscpu_printk("%s atm in sspm not supported!\n",
-								__func__);
-
-				return count;
-			}
-			atm_update_ppb_param_to_sspm();
-			atm_update_catm_param_to_sspm();
-			atm_update_cg_alloc_param_to_sspm();
-			atm_update_ttj_to_sspm();
-			atm_enable_atm_in_sspm(1);
-			atm_sspm_enabled = 1;
-			set_adaptive_cpu_power_limit(0);
-			set_adaptive_gpu_power_limit(0);
-		}
+		/*
+		 * Keep ATM running on Linux AP (atm_sspm_enabled = 0) rather
+		 * than offloading to SSPM firmware, because SSPM lacks direct
+		 * mtktsAP (TPCB) polling and ignores our 38-42C board curve.
+		 */
+		atm_enable_atm_in_sspm(0);
+		atm_sspm_enabled = 0;
 
 		return count;
 	}
